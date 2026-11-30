@@ -1,0 +1,7 @@
+technology,cop,r_tot_k_per_w,total_thermal_energy_j,cooling_power_p_cold_w,thermal_capacity_j_per_k,time_constant_tau_s,time_to_tmax_8c_s,action_for_600s_remaining
+Peltier,0.5,1.339286,64052.96,35.5850,500.0,669.64,168.29,Call António
+Peltier,0.5,1.339286,64052.96,35.5850,2000.0,2678.57,673.16,Continue
+Peltier,0.5,1.339286,64052.96,35.5850,5000.0,6696.43,1682.91,Continue
+Compressor,2.0,1.339286,64052.96,8.8962,500.0,669.64,168.29,Call António
+Compressor,2.0,1.339286,64052.96,8.8962,2000.0,2678.57,673.16,Continue
+Compressor,2.0,1.339286,64052.96,8.8962,5000.0,6696.43,1682.91,Continue

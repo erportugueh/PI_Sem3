@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380" y="28" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Energy per Meter vs Load (Refrigerated, v = 1.0 m/s)</text>
+<line x1="80" y1="390" x2="720" y2="390" stroke="black" stroke-width="1.5"/>
+<line x1="80" y1="50" x2="80" y2="390" stroke="black" stroke-width="1.5"/>
+<text x="400" y="442" font-family="sans-serif" font-size="12" text-anchor="middle">Load mass m_c (kg)</text>
+<text x="22" y="220" font-family="sans-serif" font-size="12" text-anchor="middle" transform="rotate(-90 22 220)">Energy per meter (J/m)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2.5" points="80.0,147.7 186.7,146.0 293.3,144.2 400.0,142.5 506.7,140.7 613.3,139.0 720.0,137.3"/>
+<rect x="100" y="57" width="14" height="14" fill="#1f77b4"/>
+<text x="120" y="68" font-family="sans-serif" font-size="12">Ceramic (C_rr=0.010)</text>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2.5" points="80.0,139.9 186.7,137.3 293.3,134.7 400.0,132.1 506.7,129.5 613.3,126.9 720.0,124.2"/>
+<rect x="280" y="57" width="14" height="14" fill="#ff7f0e"/>
+<text x="300" y="68" font-family="sans-serif" font-size="12">Vinyl (C_rr=0.015)</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2.5" points="80.0,116.4 186.7,111.2 293.3,106.0 400.0,100.8 506.7,95.6 613.3,90.4 720.0,85.2"/>
+<rect x="460" y="57" width="14" height="14" fill="#2ca02c"/>
+<text x="480" y="68" font-family="sans-serif" font-size="12">Carpet (C_rr=0.030)</text>
+</svg>
