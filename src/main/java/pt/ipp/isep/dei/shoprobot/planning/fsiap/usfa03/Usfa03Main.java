@@ -7,6 +7,9 @@ import java.util.Locale;
 
 public class Usfa03Main {
 
+    private static final double[] SPEEDS_MPS = {0.5, 1.0, 1.5};
+    private static final double[] LOADS_KG = {0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0};
+
     public static void main(String[] args) throws Exception {
         BrakingAndDetectionCalculator calc = new BrakingAndDetectionCalculator();
         Path outDir = Path.of("output", "usfa03");
@@ -16,59 +19,70 @@ public class Usfa03Main {
         double detectionRangeM = 3.0;    // alcance efetivo de deteção (m)
         double safetyMarginM = 1.0;      // margem de segurança (m)
 
-        // 1. Exportar CSV de travagem e velocidade máxima segura (NFR03)
-        Path csvPath = outDir.resolve("usfa03-braking-and-safe-speed.csv");
-        writeBrakingCsv(csvPath, calc, boxFrictionCoeff, detectionRangeM, safetyMarginM);
+        // 1. Exportar CSV completo (NFR03)
+        writeFullBrakingCsv(
+                outDir.resolve("usfa03-braking-and-safe-speed.csv"),
+                calc, boxFrictionCoeff, detectionRangeM, safetyMarginM
+        );
 
-        // 2. Exportar gráfico SVG da distância de paragem vs. carga (robô standard, v = 1.5 m/s)
-        Path svgStoppingStd = outDir.resolve("usfa03-stopping-distance-standard-v1.5.svg");
-        writeStoppingDistanceSvg(svgStoppingStd, calc,
+        // 2. Gráfico SVG 1: Distância de paragem vs. carga (Robô Standard — 6 curvas: 2 pisos x 3 velocidades)
+        writeDetailedStoppingDistanceSvg(
+                outDir.resolve("usfa03-stopping-distance-standard.svg"),
+                calc,
                 BrakingAndDetectionCalculator.STANDARD_ROBOT_MASS_KG,
-                "USFA03: Stopping Distance vs Load — Standard (35 kg, v = 1.5 m/s)",
-                1.5);
+                "USFA03: Distância de Paragem vs. Carga — Robô Standard (m_r = 35 kg, F_b = 60 N)"
+        );
 
-        // 3. Exportar gráfico SVG da distância de paragem vs. carga (robô refrigerado, v = 1.5 m/s)
-        Path svgStoppingRef = outDir.resolve("usfa03-stopping-distance-refrigerated-v1.5.svg");
-        writeStoppingDistanceSvg(svgStoppingRef, calc,
+        // 3. Gráfico SVG 2: Distância de paragem vs. carga (Robô Refrigerado — 6 curvas: 2 pisos x 3 velocidades)
+        writeDetailedStoppingDistanceSvg(
+                outDir.resolve("usfa03-stopping-distance-refrigerated.svg"),
+                calc,
                 BrakingAndDetectionCalculator.REFRIGERATED_ROBOT_MASS_KG,
-                "USFA03: Stopping Distance vs Load — Refrigerated (45 kg, v = 1.5 m/s)",
-                1.5);
+                "USFA03: Distância de Paragem vs. Carga — Robô Refrigerado (m_r = 45 kg, F_b = 60 N)"
+        );
 
-        System.out.println("Ficheiros USFA03 gerados em: " + outDir.toAbsolutePath());
+        // 4. Gráfico SVG 3: Limites físicos de desaceleração (motores vs. aderência vs. deslizamento da carga)
+        writeDetailedDecelerationLimitsSvg(
+                outDir.resolve("usfa03-deceleration-limits.svg"),
+                boxFrictionCoeff
+        );
+
+        System.out.println("Artefactos USFA03 completos gerados em: " + outDir.toAbsolutePath());
     }
 
-    private static void writeBrakingCsv(Path csvPath,
-                                         BrakingAndDetectionCalculator calc,
-                                         double boxFrictionCoeff,
-                                         double detectionRangeM,
-                                         double safetyMarginM) throws Exception {
+    private static void writeFullBrakingCsv(Path csvPath,
+                                             BrakingAndDetectionCalculator calc,
+                                             double boxFrictionCoeff,
+                                             double detectionRangeM,
+                                             double safetyMarginM) throws Exception {
         StringBuilder sb = new StringBuilder();
-        sb.append("robot_type,robot_mass_kg,load_mass_kg,surface,speed_m_s,deceleration_m_s2,")
+        sb.append("robot_type,robot_mass_kg,load_mass_kg,surface,mu_s,speed_m_s,deceleration_m_s2,")
           .append("limited_by_motor,reaction_distance_m,braking_distance_m,stopping_distance_m,")
           .append("stopping_time_s,load_slides,max_safe_speed_m_s\n");
 
-        double[][] robots = {
-                {BrakingAndDetectionCalculator.STANDARD_ROBOT_MASS_KG, 0.0},
-                {BrakingAndDetectionCalculator.REFRIGERATED_ROBOT_MASS_KG, 1.0}
+        Object[][] robots = {
+                {"standard", BrakingAndDetectionCalculator.STANDARD_ROBOT_MASS_KG},
+                {"refrigerated", BrakingAndDetectionCalculator.REFRIGERATED_ROBOT_MASS_KG}
         };
-        String[] robotNames = {"standard", "refrigerated"};
-        double[] loads = {0.0, 15.0, 30.0};
-        double[] speeds = {0.5, 1.0, 1.5};
 
-        for (int r = 0; r < robots.length; r++) {
-            double mR = robots[r][0];
+        for (Object[] robot : robots) {
+            String robotType = (String) robot[0];
+            double mR = (double) robot[1];
+
             for (SurfaceCondition surface : SurfaceCondition.values()) {
-                for (double mC : loads) {
-                    for (double v : speeds) {
+                for (double mC : LOADS_KG) {
+                    for (double v : SPEEDS_MPS) {
                         BrakingAndDetectionCalculator.BrakingMetrics m =
                                 calc.computeBrakingMetrics(mR, mC, v, surface);
                         boolean slides = calc.willLoadSlide(m.effectiveDecelMps2(), boxFrictionCoeff);
                         double vSafe = calc.maxSafeSpeedMps(mR, mC, surface, detectionRangeM, safetyMarginM);
 
-                        sb.append(String.format(Locale.US, "%s,%.1f,%.1f,%s,%.1f,%.4f,%b,%.4f,%.4f,%.4f,%.4f,%b,%.4f\n",
-                                robotNames[r], mR, mC, surface.getLabel(), v, m.effectiveDecelMps2(),
-                                m.limitedByMotor(), m.reactionDistanceM(), m.brakingDistanceM(),
-                                m.stoppingDistanceM(), m.stoppingTimeS(), slides, vSafe));
+                        sb.append(String.format(Locale.US,
+                                "%s,%.1f,%.1f,%s,%.1f,%.1f,%.4f,%b,%.4f,%.4f,%.4f,%.4f,%b,%.4f\n",
+                                robotType, mR, mC, surface.getLabel(), surface.getStaticFrictionCoeff(),
+                                v, m.effectiveDecelMps2(), m.limitedByMotor(), m.reactionDistanceM(),
+                                m.brakingDistanceM(), m.stoppingDistanceM(), m.stoppingTimeS(),
+                                slides, vSafe));
                     }
                 }
             }
@@ -77,74 +91,255 @@ public class Usfa03Main {
         Files.writeString(csvPath, sb.toString(), StandardCharsets.UTF_8);
     }
 
-    private static void writeStoppingDistanceSvg(Path svgPath,
-                                                  BrakingAndDetectionCalculator calc,
-                                                  double robotMassKg,
-                                                  String title,
-                                                  double speedMps) throws Exception {
-        int width = 880;
-        int height = 500;
-        int ml = 80;
-        int mr = 220;
-        int mt = 55;
-        int mb = 70;
+    private static void writeDetailedStoppingDistanceSvg(Path svgPath,
+                                                         BrakingAndDetectionCalculator calc,
+                                                         double robotMassKg,
+                                                         String title) throws Exception {
+        int width = 980;
+        int height = 540;
+        int ml = 85;
+        int mr = 255;
+        int mt = 60;
+        int mb = 75;
         int pw = width - ml - mr;
         int ph = height - mt - mb;
 
         double maxLoadKg = 30.0;
         double maxDistM = 2.4;
+        int yTicks = 6;
 
-        String[] colors = {"#1f77b4", "#ff7f0e"};
         SurfaceCondition[] surfaces = SurfaceCondition.values();
+        String[] surfaceColors = {"#1f77b4", "#ff7f0e"};
 
         StringBuilder svg = new StringBuilder();
         svg.append(String.format(Locale.US,
                 "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%d\" height=\"%d\" viewBox=\"0 0 %d %d\">\n",
                 width, height, width, height));
-        svg.append("<rect width=\"100%\" height=\"100%\" fill=\"white\"/>\n");
+        svg.append("<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n");
         svg.append(String.format(Locale.US,
-                "<text x=\"%d\" y=\"28\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\">%s</text>\n",
-                ml + pw / 2, title));
+                "<text x=\"%.1f\" y=\"32\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" " +
+                "text-anchor=\"middle\" fill=\"#111111\">%s</text>\n",
+                ml + pw / 2.0, escapeXml(title)));
 
-        // Eixos em unidades SI
+        // Grelha horizontal e valores numéricos no eixo Y (m)
+        for (int i = 0; i <= yTicks; i++) {
+            double yVal = (maxDistM / yTicks) * i;
+            double yPx = mt + ph - (yVal / maxDistM) * ph;
+            svg.append(String.format(Locale.US,
+                    "<line x1=\"%d\" y1=\"%.1f\" x2=\"%d\" y2=\"%.1f\" stroke=\"#e2e2e2\" stroke-width=\"1\"/>\n",
+                    ml, yPx, ml + pw, yPx));
+            svg.append(String.format(Locale.US,
+                    "<text x=\"%d\" y=\"%.1f\" font-family=\"Arial, sans-serif\" font-size=\"12\" " +
+                    "text-anchor=\"end\" fill=\"#333333\">%.1f</text>\n",
+                    ml - 10, yPx + 4.0, yVal));
+        }
+
+        // Grelha vertical e valores numéricos no eixo X (kg)
+        for (double mc : LOADS_KG) {
+            double xPx = ml + (mc / maxLoadKg) * pw;
+            svg.append(String.format(Locale.US,
+                    "<line x1=\"%.1f\" y1=\"%d\" x2=\"%.1f\" y2=\"%d\" stroke=\"#f2f2f2\" stroke-width=\"1\"/>\n",
+                    xPx, mt, xPx, mt + ph));
+            svg.append(String.format(Locale.US,
+                    "<text x=\"%.1f\" y=\"%d\" font-family=\"Arial, sans-serif\" font-size=\"12\" " +
+                    "text-anchor=\"middle\" fill=\"#333333\">%.0f</text>\n",
+                    xPx, mt + ph + 22, mc));
+        }
+
+        // Eixos
         svg.append(String.format(Locale.US,
-                "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"black\" stroke-width=\"1.5\"/>\n",
+                "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"#000000\" stroke-width=\"1.5\"/>\n",
                 ml, mt + ph, ml + pw, mt + ph));
         svg.append(String.format(Locale.US,
-                "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"black\" stroke-width=\"1.5\"/>\n",
+                "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"#000000\" stroke-width=\"1.5\"/>\n",
                 ml, mt, ml, mt + ph));
 
+        // Rótulos dos eixos em unidades SI
         svg.append(String.format(Locale.US,
-                "<text x=\"%d\" y=\"%d\" font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"middle\">Load mass m_c (kg)</text>\n",
-                ml + pw / 2, height - 18));
+                "<text x=\"%.1f\" y=\"%d\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" " +
+                "text-anchor=\"middle\" fill=\"#111111\">Massa da carga, m_c (kg)</text>\n",
+                ml + pw / 2.0, height - 20));
         svg.append(String.format(Locale.US,
-                "<text x=\"22\" y=\"%d\" font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"middle\" " +
-                "transform=\"rotate(-90 22 %d)\">Stopping distance d_stop (m)</text>\n",
-                mt + ph / 2, mt + ph / 2));
+                "<text x=\"24\" y=\"%.1f\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" " +
+                "text-anchor=\"middle\" fill=\"#111111\" transform=\"rotate(-90 24 %.1f)\">" +
+                "Distância de paragem, d_stop (m)</text>\n",
+                mt + ph / 2.0, mt + ph / 2.0));
 
+        // Legenda à direita
+        int legX = ml + pw + 18;
+        int legY = mt + 10;
+        svg.append(String.format(Locale.US,
+                "<text x=\"%d\" y=\"%d\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" " +
+                "fill=\"#111111\">Condições (Piso, Velocidade)</text>\n",
+                legX, legY));
+
+        int idx = 0;
         for (int s = 0; s < surfaces.length; s++) {
-            StringBuilder pts = new StringBuilder();
-            for (int load = 0; load <= 30; load += 5) {
-                BrakingAndDetectionCalculator.BrakingMetrics m =
-                        calc.computeBrakingMetrics(robotMassKg, load, speedMps, surfaces[s]);
-                double x = ml + (load / maxLoadKg) * pw;
-                double y = mt + ph - (Math.min(m.stoppingDistanceM(), maxDistM) / maxDistM) * ph;
-                pts.append(String.format(Locale.US, "%.1f,%.1f ", x, y));
-            }
-            svg.append(String.format(Locale.US,
-                    "<polyline fill=\"none\" stroke=\"%s\" stroke-width=\"2.3\" points=\"%s\"/>\n",
-                    colors[s], pts.toString().trim()));
+            for (double v : SPEEDS_MPS) {
+                StringBuilder pts = new StringBuilder();
+                for (double mc : LOADS_KG) {
+                    BrakingAndDetectionCalculator.BrakingMetrics m =
+                            calc.computeBrakingMetrics(robotMassKg, mc, v, surfaces[s]);
+                    double xPx = ml + (mc / maxLoadKg) * pw;
+                    double yPx = mt + ph - (Math.min(m.stoppingDistanceM(), maxDistM) / maxDistM) * ph;
+                    pts.append(String.format(Locale.US, "%.1f,%.1f ", xPx, yPx));
+                }
 
-            int ly = mt + 20 + s * 24;
-            svg.append(String.format(Locale.US,
-                    "<rect x=\"%d\" y=\"%d\" width=\"14\" height=\"14\" fill=\"%s\"/>\n",
-                    ml + pw + 16, ly - 11, colors[s]));
-            svg.append(String.format(Locale.US,
-                    "<text x=\"%d\" y=\"%d\" font-family=\"sans-serif\" font-size=\"12\">%s (μ_s=%.1f)</text>\n",
-                    ml + pw + 36, ly, surfaces[s].getLabel(), surfaces[s].getStaticFrictionCoeff()));
+                String dashAttr = dashPatternForSpeed(v);
+                svg.append(String.format(Locale.US,
+                        "<polyline fill=\"none\" stroke=\"%s\" stroke-width=\"2.2\"%s points=\"%s\"/>\n",
+                        surfaceColors[s], dashAttr, pts.toString().trim()));
+
+                int itemY = legY + 26 + idx * 25;
+                svg.append(String.format(Locale.US,
+                        "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"%s\" stroke-width=\"2.5\"%s/>\n",
+                        legX, itemY - 4, legX + 24, itemY - 4, surfaceColors[s], dashAttr));
+                svg.append(String.format(Locale.US,
+                        "<text x=\"%d\" y=\"%d\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#222222\">" +
+                        "%s (μ_s=%.1f), v=%.1f m/s</text>\n",
+                        legX + 30, itemY, surfaces[s].getLabel(), surfaces[s].getStaticFrictionCoeff(), v));
+                idx++;
+            }
         }
 
         svg.append("</svg>\n");
         Files.writeString(svgPath, svg.toString(), StandardCharsets.UTF_8);
+    }
+
+    private static void writeDetailedDecelerationLimitsSvg(Path svgPath, double boxFrictionCoeff) throws Exception {
+        int width = 980;
+        int height = 520;
+        int ml = 85;
+        int mr = 255;
+        int mt = 60;
+        int mb = 75;
+        int pw = width - ml - mr;
+        int ph = height - mt - mb;
+
+        double maxLoadKg = 30.0;
+        double maxDecel = 6.5;
+        int yTicks = 6;
+
+        StringBuilder svg = new StringBuilder();
+        svg.append(String.format(Locale.US,
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%d\" height=\"%d\" viewBox=\"0 0 %d %d\">\n",
+                width, height, width, height));
+        svg.append("<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>\n");
+        svg.append(String.format(Locale.US,
+                "<text x=\"%.1f\" y=\"32\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" " +
+                "text-anchor=\"middle\" fill=\"#111111\">USFA03: Desaceleração — Limite dos Motores vs. Limite de Aderência</text>\n",
+                ml + pw / 2.0));
+
+        // Grelha horizontal e valores numéricos no eixo Y (m/s^2)
+        for (int i = 0; i <= yTicks; i++) {
+            double yVal = (6.0 / yTicks) * i;
+            double yPx = mt + ph - (yVal / maxDecel) * ph;
+            svg.append(String.format(Locale.US,
+                    "<line x1=\"%d\" y1=\"%.1f\" x2=\"%d\" y2=\"%.1f\" stroke=\"#e2e2e2\" stroke-width=\"1\"/>\n",
+                    ml, yPx, ml + pw, yPx));
+            svg.append(String.format(Locale.US,
+                    "<text x=\"%d\" y=\"%.1f\" font-family=\"Arial, sans-serif\" font-size=\"12\" " +
+                    "text-anchor=\"end\" fill=\"#333333\">%.1f</text>\n",
+                    ml - 10, yPx + 4.0, yVal));
+        }
+
+        // Grelha vertical e valores numéricos no eixo X (kg)
+        for (double mc : LOADS_KG) {
+            double xPx = ml + (mc / maxLoadKg) * pw;
+            svg.append(String.format(Locale.US,
+                    "<line x1=\"%.1f\" y1=\"%d\" x2=\"%.1f\" y2=\"%d\" stroke=\"#f2f2f2\" stroke-width=\"1\"/>\n",
+                    xPx, mt, xPx, mt + ph));
+            svg.append(String.format(Locale.US,
+                    "<text x=\"%.1f\" y=\"%d\" font-family=\"Arial, sans-serif\" font-size=\"12\" " +
+                    "text-anchor=\"middle\" fill=\"#333333\">%.0f</text>\n",
+                    xPx, mt + ph + 22, mc));
+        }
+
+        // Eixos
+        svg.append(String.format(Locale.US,
+                "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"#000000\" stroke-width=\"1.5\"/>\n",
+                ml, mt + ph, ml + pw, mt + ph));
+        svg.append(String.format(Locale.US,
+                "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"#000000\" stroke-width=\"1.5\"/>\n",
+                ml, mt, ml, mt + ph));
+
+        svg.append(String.format(Locale.US,
+                "<text x=\"%.1f\" y=\"%d\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" " +
+                "text-anchor=\"middle\" fill=\"#111111\">Massa da carga, m_c (kg)</text>\n",
+                ml + pw / 2.0, height - 20));
+        svg.append(String.format(Locale.US,
+                "<text x=\"24\" y=\"%.1f\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" " +
+                "text-anchor=\"middle\" fill=\"#111111\" transform=\"rotate(-90 24 %.1f)\">" +
+                "Desaceleração, a (m/s²)</text>\n",
+                mt + ph / 2.0, mt + ph / 2.0));
+
+        double g = BrakingAndDetectionCalculator.GRAVITY_M_S2;
+        double fb = BrakingAndDetectionCalculator.MAX_MOTOR_BRAKING_FORCE_N;
+
+        double[][] curveValues = new double[5][LOADS_KG.length];
+        for (int i = 0; i < LOADS_KG.length; i++) {
+            double mc = LOADS_KG[i];
+            curveValues[0][i] = 0.6 * g;
+            curveValues[1][i] = 0.3 * g;
+            curveValues[2][i] = boxFrictionCoeff * g;
+            curveValues[3][i] = fb / (BrakingAndDetectionCalculator.STANDARD_ROBOT_MASS_KG + mc);
+            curveValues[4][i] = fb / (BrakingAndDetectionCalculator.REFRIGERATED_ROBOT_MASS_KG + mc);
+        }
+
+        String[] labels = {
+                "Aderência piso seco (μ_s = 0.6)",
+                "Aderência piso molhado (μ_s = 0.3)",
+                String.format(Locale.US, "Deslizamento carga (μ_box = %.1f)", boxFrictionCoeff),
+                "Motor Robô Standard (m_r = 35 kg)",
+                "Motor Robô Refrigerado (m_r = 45 kg)"
+        };
+        String[] colors = {"#2ca02c", "#ff7f0e", "#9467bd", "#1f77b4", "#d62728"};
+        String[] dashes = {" stroke-dasharray=\"8,4\"", " stroke-dasharray=\"8,4\"", " stroke-dasharray=\"3,3\"", "", ""};
+
+        int legX = ml + pw + 18;
+        int legY = mt + 10;
+        svg.append(String.format(Locale.US,
+                "<text x=\"%d\" y=\"%d\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" " +
+                "fill=\"#111111\">Limites Físicos</text>\n",
+                legX, legY));
+
+        for (int c = 0; c < labels.length; c++) {
+            StringBuilder pts = new StringBuilder();
+            for (int i = 0; i < LOADS_KG.length; i++) {
+                double xPx = ml + (LOADS_KG[i] / maxLoadKg) * pw;
+                double yPx = mt + ph - (curveValues[c][i] / maxDecel) * ph;
+                pts.append(String.format(Locale.US, "%.1f,%.1f ", xPx, yPx));
+            }
+            svg.append(String.format(Locale.US,
+                    "<polyline fill=\"none\" stroke=\"%s\" stroke-width=\"2.3\"%s points=\"%s\"/>\n",
+                    colors[c], dashes[c], pts.toString().trim()));
+
+            int itemY = legY + 26 + c * 26;
+            svg.append(String.format(Locale.US,
+                    "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"%s\" stroke-width=\"2.5\"%s/>\n",
+                    legX, itemY - 4, legX + 24, itemY - 4, colors[c], dashes[c]));
+            svg.append(String.format(Locale.US,
+                    "<text x=\"%d\" y=\"%d\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#222222\">%s</text>\n",
+                    legX + 30, itemY, labels[c]));
+        }
+
+        svg.append("</svg>\n");
+        Files.writeString(svgPath, svg.toString(), StandardCharsets.UTF_8);
+    }
+
+    private static String dashPatternForSpeed(double speedMps) {
+        if (Math.abs(speedMps - 0.5) < 1e-6) {
+            return " stroke-dasharray=\"6,4\"";
+        }
+        if (Math.abs(speedMps - 1.5) < 1e-6) {
+            return " stroke-dasharray=\"2,2\"";
+        }
+        return "";
+    }
+
+    private static String escapeXml(String s) {
+        return s.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;");
     }
 }

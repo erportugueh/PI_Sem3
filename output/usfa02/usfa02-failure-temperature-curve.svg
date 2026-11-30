@@ -1,19 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">
-<rect width="100%" height="100%" fill="white"/>
-<text x="385" y="28" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">USFA02: Cooling Failure Temperature T(t) (T_a = 22.0 °C, T_0 = 4.0 °C)</text>
-<line x1="80" y1="450" x2="690" y2="450" stroke="black" stroke-width="1.5"/>
-<line x1="80" y1="55" x2="80" y2="450" stroke="black" stroke-width="1.5"/>
-<text x="385" y="502" font-family="sans-serif" font-size="12" text-anchor="middle">Elapsed time t (s)</text>
-<text x="22" y="252" font-family="sans-serif" font-size="12" text-anchor="middle" transform="rotate(-90 22 252)">Compartment temperature T (°C)</text>
-<line x1="80" y1="318.3" x2="690" y2="318.3" stroke="black" stroke-dasharray="6,4"/>
-<polyline fill="none" stroke="#d62728" stroke-width="2.2" points="80.0,384.2 100.3,335.6 120.7,294.9 141.0,261.0 161.3,232.6 181.7,208.8 202.0,189.0 222.3,172.4 242.7,158.6 263.0,147.0 283.3,137.3 303.7,129.2 324.0,122.4 344.3,116.8 364.7,112.0 385.0,108.1 405.3,104.8 425.7,102.0 446.0,99.7 466.3,97.8 486.7,96.1 507.0,94.8 527.3,93.7 547.7,92.7 568.0,91.9 588.3,91.3 608.7,90.7 629.0,90.3 649.3,89.9 669.7,89.6 690.0,89.3"/>
-<rect x="706" y="64" width="14" height="14" fill="#d62728"/>
-<text x="726" y="75" font-family="sans-serif" font-size="12">C_th = 500 J/K</text>
-<polyline fill="none" stroke="#1f77b4" stroke-width="2.2" points="80.0,384.2 100.3,371.2 120.7,358.8 141.0,346.9 161.3,335.6 181.7,324.7 202.0,314.3 222.3,304.4 242.7,294.9 263.0,285.9 283.3,277.2 303.7,268.9 324.0,261.0 344.3,253.4 364.7,246.1 385.0,239.2 405.3,232.6 425.7,226.2 446.0,220.2 466.3,214.4 486.7,208.8 507.0,203.5 527.3,198.5 547.7,193.6 568.0,189.0 588.3,184.6 608.7,180.3 629.0,176.3 649.3,172.4 669.7,168.7 690.0,165.2"/>
-<rect x="706" y="86" width="14" height="14" fill="#1f77b4"/>
-<text x="726" y="97" font-family="sans-serif" font-size="12">C_th = 2000 J/K</text>
-<polyline fill="none" stroke="#2ca02c" stroke-width="2.2" points="80.0,384.2 100.3,378.9 120.7,373.7 141.0,368.7 161.3,363.7 181.7,358.8 202.0,354.0 222.3,349.2 242.7,344.6 263.0,340.0 283.3,335.6 303.7,331.2 324.0,326.8 344.3,322.6 364.7,318.4 385.0,314.3 405.3,310.3 425.7,306.4 446.0,302.5 466.3,298.7 486.7,294.9 507.0,291.3 527.3,287.6 547.7,284.1 568.0,280.6 588.3,277.2 608.7,273.8 629.0,270.5 649.3,267.3 669.7,264.1 690.0,261.0"/>
-<rect x="706" y="108" width="14" height="14" fill="#2ca02c"/>
-<text x="726" y="119" font-family="sans-serif" font-size="12">C_th = 5000 J/K</text>
-<text x="706" y="141" font-family="sans-serif" font-size="12">T_max = 8.0 °C</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="540" viewBox="0 0 980 540">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="405.0" y="32" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">USFA02: Evolução Térmica após Falha de Refrigeração (T_a = 22 °C, T_0 = 4 °C)</text>
+<line x1="85" y1="465.0" x2="725" y2="465.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="469.0" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">0</text>
+<line x1="85" y1="397.5" x2="725" y2="397.5" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="401.5" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">4</text>
+<line x1="85" y1="330.0" x2="725" y2="330.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="334.0" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">8</text>
+<line x1="85" y1="262.5" x2="725" y2="262.5" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="266.5" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">12</text>
+<line x1="85" y1="195.0" x2="725" y2="195.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="199.0" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">16</text>
+<line x1="85" y1="127.5" x2="725" y2="127.5" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="131.5" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">20</text>
+<line x1="85" y1="60.0" x2="725" y2="60.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="64.0" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">24</text>
+<line x1="85.0" y1="60" x2="85.0" y2="465" stroke="#f2f2f2" stroke-width="1"/>
+<text x="85.0" y="487" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">0</text>
+<line x1="191.7" y1="60" x2="191.7" y2="465" stroke="#f2f2f2" stroke-width="1"/>
+<text x="191.7" y="487" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">600</text>
+<line x1="298.3" y1="60" x2="298.3" y2="465" stroke="#f2f2f2" stroke-width="1"/>
+<text x="298.3" y="487" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">1200</text>
+<line x1="405.0" y1="60" x2="405.0" y2="465" stroke="#f2f2f2" stroke-width="1"/>
+<text x="405.0" y="487" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">1800</text>
+<line x1="511.7" y1="60" x2="511.7" y2="465" stroke="#f2f2f2" stroke-width="1"/>
+<text x="511.7" y="487" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">2400</text>
+<line x1="618.3" y1="60" x2="618.3" y2="465" stroke="#f2f2f2" stroke-width="1"/>
+<text x="618.3" y="487" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">3000</text>
+<line x1="725.0" y1="60" x2="725.0" y2="465" stroke="#f2f2f2" stroke-width="1"/>
+<text x="725.0" y="487" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">3600</text>
+<line x1="85" y1="330.0" x2="725" y2="330.0" stroke="#000000" stroke-width="1.8" stroke-dasharray="8,5"/>
+<line x1="85" y1="465" x2="725" y2="465" stroke="#000000" stroke-width="1.5"/>
+<line x1="85" y1="60" x2="85" y2="465" stroke="#000000" stroke-width="1.5"/>
+<text x="405.0" y="520" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111111">Tempo após falha, t (s)</text>
+<text x="24" y="262.5" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111111" transform="rotate(-90 24 262.5)">Temperatura interior, T (°C)</text>
+<text x="743" y="70" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Capacidade Térmica</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2.3" points="85.0,397.5 95.7,371.5 106.3,347.7 117.0,325.9 127.7,306.0 138.3,287.8 149.0,271.2 159.7,256.0 170.3,242.1 181.0,229.4 191.7,217.7 202.3,207.1 213.0,197.4 223.7,188.5 234.3,180.4 245.0,173.0 255.7,166.2 266.3,160.0 277.0,154.3 287.7,149.1 298.3,144.4 309.0,140.0 319.7,136.1 330.3,132.4 341.0,129.1 351.7,126.1 362.3,123.3 373.0,120.8 383.7,118.5 394.3,116.3 405.0,114.4 415.7,112.6 426.3,111.0 437.0,109.5 447.7,108.2 458.3,106.9 469.0,105.8 479.7,104.8 490.3,103.8 501.0,103.0 511.7,102.2 522.3,101.5 533.0,100.8 543.7,100.2 554.3,99.6 565.0,99.1 575.7,98.7 586.3,98.3 597.0,97.9 607.7,97.5 618.3,97.2 629.0,96.9 639.7,96.6 650.3,96.4 661.0,96.2 671.7,95.9 682.3,95.8 693.0,95.6 703.7,95.4 714.3,95.3 725.0,95.2"/>
+<line x1="743" y1="92" x2="767" y2="92" stroke="#d62728" stroke-width="2.5"/>
+<text x="773" y="96" font-family="Arial, sans-serif" font-size="11" fill="#222222">Compartimento vazio (C_th = 500 J/K)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2.3" points="85.0,397.5 95.7,390.8 106.3,384.2 117.0,377.8 127.7,371.5 138.3,365.3 149.0,359.3 159.7,353.4 170.3,347.7 181.0,342.0 191.7,336.5 202.3,331.2 213.0,325.9 223.7,320.8 234.3,315.7 245.0,310.8 255.7,306.0 266.3,301.3 277.0,296.7 287.7,292.2 298.3,287.8 309.0,283.5 319.7,279.3 330.3,275.2 341.0,271.2 351.7,267.3 362.3,263.4 373.0,259.7 383.7,256.0 394.3,252.4 405.0,248.9 415.7,245.4 426.3,242.1 437.0,238.8 447.7,235.6 458.3,232.4 469.0,229.4 479.7,226.4 490.3,223.4 501.0,220.5 511.7,217.7 522.3,215.0 533.0,212.3 543.7,209.7 554.3,207.1 565.0,204.6 575.7,202.1 586.3,199.7 597.0,197.4 607.7,195.1 618.3,192.9 629.0,190.7 639.7,188.5 650.3,186.4 661.0,184.4 671.7,182.4 682.3,180.4 693.0,178.5 703.7,176.6 714.3,174.8 725.0,173.0"/>
+<line x1="743" y1="118" x2="767" y2="118" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="773" y="122" font-family="Arial, sans-serif" font-size="11" fill="#222222">Carga leve (C_th = 2000 J/K)</text>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2.3" points="85.0,397.5 95.7,394.8 106.3,392.1 117.0,389.4 127.7,386.8 138.3,384.2 149.0,381.6 159.7,379.0 170.3,376.5 181.0,374.0 191.7,371.5 202.3,369.0 213.0,366.5 223.7,364.1 234.3,361.7 245.0,359.3 255.7,356.9 266.3,354.6 277.0,352.3 287.7,350.0 298.3,347.7 309.0,345.4 319.7,343.2 330.3,340.9 341.0,338.7 351.7,336.5 362.3,334.4 373.0,332.2 383.7,330.1 394.3,328.0 405.0,325.9 415.7,323.8 426.3,321.8 437.0,319.7 447.7,317.7 458.3,315.7 469.0,313.8 479.7,311.8 490.3,309.8 501.0,307.9 511.7,306.0 522.3,304.1 533.0,302.2 543.7,300.4 554.3,298.5 565.0,296.7 575.7,294.9 586.3,293.1 597.0,291.3 607.7,289.6 618.3,287.8 629.0,286.1 639.7,284.4 650.3,282.7 661.0,281.0 671.7,279.3 682.3,277.7 693.0,276.0 703.7,274.4 714.3,272.8 725.0,271.2"/>
+<line x1="743" y1="144" x2="767" y2="144" stroke="#ff7f0e" stroke-width="2.5"/>
+<text x="773" y="148" font-family="Arial, sans-serif" font-size="11" fill="#222222">Carga média (C_th = 5000 J/K)</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2.3" points="85.0,397.5 95.7,396.1 106.3,394.8 117.0,393.4 127.7,392.1 138.3,390.8 149.0,389.4 159.7,388.1 170.3,386.8 181.0,385.5 191.7,384.2 202.3,382.9 213.0,381.6 223.7,380.3 234.3,379.0 245.0,377.8 255.7,376.5 266.3,375.2 277.0,374.0 287.7,372.7 298.3,371.5 309.0,370.2 319.7,369.0 330.3,367.8 341.0,366.5 351.7,365.3 362.3,364.1 373.0,362.9 383.7,361.7 394.3,360.5 405.0,359.3 415.7,358.1 426.3,356.9 437.0,355.8 447.7,354.6 458.3,353.4 469.0,352.3 479.7,351.1 490.3,350.0 501.0,348.8 511.7,347.7 522.3,346.5 533.0,345.4 543.7,344.3 554.3,343.2 565.0,342.0 575.7,340.9 586.3,339.8 597.0,338.7 607.7,337.6 618.3,336.5 629.0,335.5 639.7,334.4 650.3,333.3 661.0,332.2 671.7,331.2 682.3,330.1 693.0,329.0 703.7,328.0 714.3,326.9 725.0,325.9"/>
+<line x1="743" y1="170" x2="767" y2="170" stroke="#2ca02c" stroke-width="2.5"/>
+<text x="773" y="174" font-family="Arial, sans-serif" font-size="11" fill="#222222">Carga elevada (C_th = 10000 J/K)</text>
+<line x1="743" y1="196" x2="767" y2="196" stroke="#000000" stroke-width="1.8" stroke-dasharray="8,5"/>
+<text x="773" y="200" font-family="Arial, sans-serif" font-size="11" fill="#222222">Limite T_max = 8 °C</text>
 </svg>

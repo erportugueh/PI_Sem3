@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="405.0" y="32" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">USFA03: Desaceleração — Limite dos Motores vs. Limite de Aderência</text>
+<line x1="85" y1="445.0" x2="725" y2="445.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="449.0" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">0.0</text>
+<line x1="85" y1="385.8" x2="725" y2="385.8" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="389.8" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">1.0</text>
+<line x1="85" y1="326.5" x2="725" y2="326.5" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="330.5" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">2.0</text>
+<line x1="85" y1="267.3" x2="725" y2="267.3" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="271.3" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">3.0</text>
+<line x1="85" y1="208.1" x2="725" y2="208.1" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="212.1" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">4.0</text>
+<line x1="85" y1="148.8" x2="725" y2="148.8" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="152.8" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">5.0</text>
+<line x1="85" y1="89.6" x2="725" y2="89.6" stroke="#e2e2e2" stroke-width="1"/>
+<text x="75" y="93.6" font-family="Arial, sans-serif" font-size="12" text-anchor="end" fill="#333333">6.0</text>
+<line x1="85.0" y1="60" x2="85.0" y2="445" stroke="#f2f2f2" stroke-width="1"/>
+<text x="85.0" y="467" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">0</text>
+<line x1="191.7" y1="60" x2="191.7" y2="445" stroke="#f2f2f2" stroke-width="1"/>
+<text x="191.7" y="467" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">5</text>
+<line x1="298.3" y1="60" x2="298.3" y2="445" stroke="#f2f2f2" stroke-width="1"/>
+<text x="298.3" y="467" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">10</text>
+<line x1="405.0" y1="60" x2="405.0" y2="445" stroke="#f2f2f2" stroke-width="1"/>
+<text x="405.0" y="467" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">15</text>
+<line x1="511.7" y1="60" x2="511.7" y2="445" stroke="#f2f2f2" stroke-width="1"/>
+<text x="511.7" y="467" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">20</text>
+<line x1="618.3" y1="60" x2="618.3" y2="445" stroke="#f2f2f2" stroke-width="1"/>
+<text x="618.3" y="467" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">25</text>
+<line x1="725.0" y1="60" x2="725.0" y2="445" stroke="#f2f2f2" stroke-width="1"/>
+<text x="725.0" y="467" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#333333">30</text>
+<line x1="85" y1="445" x2="725" y2="445" stroke="#000000" stroke-width="1.5"/>
+<line x1="85" y1="60" x2="85" y2="445" stroke="#000000" stroke-width="1.5"/>
+<text x="405.0" y="500" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111111">Massa da carga, m_c (kg)</text>
+<text x="24" y="252.5" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111111" transform="rotate(-90 24 252.5)">Desaceleração, a (m/s²)</text>
+<text x="743" y="70" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111">Limites Físicos</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2.3" stroke-dasharray="8,4" points="85.0,96.4 191.7,96.4 298.3,96.4 405.0,96.4 511.7,96.4 618.3,96.4 725.0,96.4"/>
+<line x1="743" y1="92" x2="767" y2="92" stroke="#2ca02c" stroke-width="2.5" stroke-dasharray="8,4"/>
+<text x="773" y="96" font-family="Arial, sans-serif" font-size="11" fill="#222222">Aderência piso seco (μ_s = 0.6)</text>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2.3" stroke-dasharray="8,4" points="85.0,270.7 191.7,270.7 298.3,270.7 405.0,270.7 511.7,270.7 618.3,270.7 725.0,270.7"/>
+<line x1="743" y1="118" x2="767" y2="118" stroke="#ff7f0e" stroke-width="2.5" stroke-dasharray="8,4"/>
+<text x="773" y="122" font-family="Arial, sans-serif" font-size="11" fill="#222222">Aderência piso molhado (μ_s = 0.3)</text>
+<polyline fill="none" stroke="#9467bd" stroke-width="2.3" stroke-dasharray="3,3" points="85.0,212.6 191.7,212.6 298.3,212.6 405.0,212.6 511.7,212.6 618.3,212.6 725.0,212.6"/>
+<line x1="743" y1="144" x2="767" y2="144" stroke="#9467bd" stroke-width="2.5" stroke-dasharray="3,3"/>
+<text x="773" y="148" font-family="Arial, sans-serif" font-size="11" fill="#222222">Deslizamento carga (μ_box = 0.4)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2.3" points="85.0,343.5 191.7,356.2 298.3,366.0 405.0,373.9 511.7,380.4 618.3,385.8 725.0,390.3"/>
+<line x1="743" y1="170" x2="767" y2="170" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="773" y="174" font-family="Arial, sans-serif" font-size="11" fill="#222222">Motor Robô Standard (m_r = 35 kg)</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2.3" points="85.0,366.0 191.7,373.9 298.3,380.4 405.0,385.8 511.7,390.3 618.3,394.2 725.0,397.6"/>
+<line x1="743" y1="196" x2="767" y2="196" stroke="#d62728" stroke-width="2.5"/>
+<text x="773" y="200" font-family="Arial, sans-serif" font-size="11" fill="#222222">Motor Robô Refrigerado (m_r = 45 kg)</text>
+</svg>
